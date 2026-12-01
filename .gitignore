@@ -1,0 +1,73 @@
+HELP.md
+.gradle
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Kotlin ###
+.kotlin
+
+# SQLite & dados locais (inclui WAL/SHM)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+
+# Env & segredos locais
+.env
+.env.*
+application-local.properties
+application-local.yml
+
+# Gradle & Build
+.gradle/
+build/
+gradlew
+gradlew.bat
+gradle/
+local.properties
+
+# Android Studio / IntelliJ / VS Code
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.vscode/
+
+# Logs & macOS
+*.log
+hs_err_pid*
+.DS_Store
