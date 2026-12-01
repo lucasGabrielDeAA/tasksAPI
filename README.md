@@ -108,14 +108,14 @@ Base URL local: `http://localhost:8080`
 
 ---
 
-## Como Executar
+## Configuração do Projeto & Como Executar
 
 ### Pré-requisitos
 
 - **JDK 17 ou 21** instalado (ou JetBrains Runtime via Android Studio / IntelliJ IDEA).
-- **Gradle Wrapper** incluso no projeto (`./gradlew`).
+- **Gradle 8.x+** instalado localmente (`brew install gradle` no macOS ou via [SDKMAN](https://sdkman.io/)), pois os arquivos do Gradle Wrapper (`gradlew`, `gradlew.bat`, `gradle/`) não são versionados neste repositório.
 
-### Configuração (`src/main/resources/application.properties`)
+### 1. Configurar variáveis (`src/main/resources/application.properties`)
 
 ```properties
 app.db.path=data/tasks.db
@@ -125,13 +125,27 @@ app.jwt.expiration-ms=3600000
 
 > Em produção, defina a chave via variável de ambiente (`export JWT_SECRET="$(openssl rand -base64 32)"`) e nunca versione segredos reais ou a pasta `data/` no Git.
 
-### Subir a aplicação
+### 2. Configurar na IDE (Android Studio / IntelliJ IDEA)
 
-```bash
-./gradlew bootRun
-```
+1. Abra o projeto via `File → Open` selecionando a pasta raiz do repositório.
+2. Configure o JDK do Gradle: `Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK` → selecione **JDK 17 ou 21** (ou `Download JDK... → Eclipse Temurin 21`).
+3. Em **Use Gradle from**, selecione a instalação local do Gradle (ou gere o wrapper local no passo abaixo).
+4. Execute **Sync Project with Gradle Files** para baixar as dependências.
 
-A API iniciará em `http://localhost:8080` e criará automaticamente `data/tasks.db` com todas as tabelas.
+### 3. Executar a aplicação
+
+- **Direto com Gradle local**:
+  ```bash
+  gradle bootRun
+  ```
+- **Opcional — gerar o Gradle Wrapper localmente** (não versionado):
+  ```bash
+  gradle wrapper
+  ./gradlew bootRun
+  ```
+- **Pela IDE**: abra `TasksApiApplication.kt` e clique em `▶` ao lado de `fun main(...)`.
+
+A API iniciará em `http://localhost:8080` e criará automaticamente `data/tasks.db` com todas as tabelas (`users`, `auth_tokens` e `tasks`).
 
 ---
 
@@ -161,4 +175,3 @@ A API iniciará em `http://localhost:8080` e criará automaticamente `data/tasks
 - [ ] Configurar CORS global para integração com frontend web/mobile.
 - [ ] Adicionar paginação, filtros por status (`?done=true`) e migrations (Flyway).
 - [ ] Containerizar com `Dockerfile` e migrar persistência para PostgreSQL.
-
